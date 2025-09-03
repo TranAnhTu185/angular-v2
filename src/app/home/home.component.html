@@ -1,0 +1,111 @@
+<div class="toolbar">
+    <button (click)="addAndUpdate(null)">➕ Thêm booking</button>
+</div>
+
+<div *ngIf="status === 'add' || status === 'update'">
+    <div class="booking-form" *ngIf="!loading(); else loadingTpl">
+        <h2>{{  bookingId ? 'Cập nhật Booking' : 'Thêm Booking mới' }}</h2>
+
+        <form [formGroup]="form" (ngSubmit)="onSubmit()">
+            <div class="form-group">
+                <label>First name</label>
+                <input [disabled]="true" formControlName="firstName" />
+            </div>
+
+            <div class="form-group">
+                <label>LastName</label>
+                <input [disabled]="true" formControlName="lastName"/>
+            </div>
+
+            <div class="form-group">
+                <label>totalPrice</label>
+                <input [disabled]="true" formControlName="totalPrice" type="number"/>
+            </div>
+
+            <div class="form-group">
+                <label>DepositPaid</label>
+                <input [disabled]="true" formControlName="depositPaid" />
+            </div>
+
+            <div class="form-group">
+                <label>TimeCheckIn</label>
+                <input [disabled]="true" formControlName="timeCheckIn" type="date" />
+            </div>
+
+             <div class="form-group">
+                <label>TimeCheckOut</label>
+                <input [disabled]="true" formControlName="timeCheckOut" type="date" />
+            </div>
+
+            <div class="form-group">
+                <label>additionalNeeds</label>
+                <input [disabled]="true" formControlName="additionalNeeds" />
+            </div>
+
+            <div class="form-actions">
+                <button type="submit" [disabled]="form.invalid || loading()">
+                    {{ bookingId ? 'Cập nhật' : 'Thêm mới' }}
+                </button>
+                <button type="button" (click)="back()">Hủy</button>
+            </div>
+        </form>
+    </div>
+
+    <ng-template #loadingTpl>
+        <p>Đang tải...</p>
+    </ng-template>
+
+</div>
+
+
+<div *ngIf="status === 'detail'">
+    <div class="booking-form" *ngIf="!loading(); else loadingTpl">
+        <h2>{{'Chi tiết Booking' }}</h2>
+
+        <form [formGroup]="form" (ngSubmit)="onSubmit()">
+            <div class="form-group">
+                <label>First name</label>
+                <input [disabled]="true"ntrolName="firstName" />
+            </div>
+
+            <div class="form-group">
+                <label>LastName</label>
+                <input [disabled]="true" formControlName="lastName"/>
+            </div>
+
+            <div class="form-group">
+                <label>totalPrice</label>
+                <input [disabled]="true" formControlName="totalPrice" type="number"/>
+            </div>
+
+            <div class="form-group">
+                <label>DepositPaid</label>
+                <input [disabled]="true" formControlName="depositPaid" />
+            </div>
+
+            <div class="form-group">
+                <label>TimeCheckIn</label>
+                <input [disabled]="true" formControlName="timeCheckIn" type="date" />
+            </div>
+
+             <div class="form-group">
+                <label>TimeCheckOut</label>
+                <input [disabled]="true" formControlName="timeCheckOut" type="date" />
+            </div>
+
+            <div class="form-group">
+                <label>additionalNeeds</label>
+                <input [disabled]="true" formControlName="additionalNeeds" />
+            </div>
+
+            <div class="form-actions">
+                <button type="button" (click)="back()">Hủy</button>
+            </div>
+        </form>
+    </div>
+
+    <ng-template #loadingTpl>
+        <p>Đang tải...</p>
+    </ng-template>
+
+</div>
